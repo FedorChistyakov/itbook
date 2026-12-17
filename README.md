@@ -3,8 +3,7 @@
 Учебная практика: ПМ.05 (08.12–14.12.2026, бэкенд) + ПМ.08 (15.12–21.12.2026, фронтенд).
 Студент: Чистяков Фёдор Геннадьевич, группа 9-ВР401.
 
-## Как запустить (единственная инструкция — здесь)
-
+## Как запустить 
 ```bash
 cd itbook
 cp .env.example .env
@@ -29,54 +28,43 @@ cd client && npm ci && npm run dev    # http://localhost:3337, /api прокси
 Учётные записи (сид): `admin@ithub.local / admin123`, `user@ithub.local / user123`.
 На экране входа есть кнопки «Пользователь» / «Администратор» — подставляют учётки.
 
-## Проверка перед сдачей / на защите
-
-```bash
-bash scripts/check.sh                                   # ворота ПМ.05: stage1–stage4
-cd client && npm run lint && npm run build              # ворота ПМ.08 (проверено: lint чистый, build ок)
-```
-
-Демо-сценарий защиты: вход пользователем → бронь на свободный слот (201) →
-повторная бронь того же слота (409) → отмена чужой брони обычным пользователем (403) →
-отмена администратором (200) → слот снова свободен.
-
 ## Структура проекта
 
 ```
 itbook/
-├── docker-compose.yml        # db (PostgreSQL 16) + server (API) + client (nginx/React)
-├── .env.example              # образец окружения (скопировать в .env, сам .env не коммитить)
-├── README.md                 # эта инструкция
-├── INFO.md, server/TASK.md   # материалы/план преподавателя
+├── docker-compose.yml        
+├── .env.example              
+├── README.md                
+├── INFO.md, server/TASK.md   
 ├── docs/
-│   ├── TZ.md                 # техническое задание (ПМ.05, гл. 1)
-│   ├── ARCHITECTURE.md       # архитектура, схема БД, контракт API (гл. 2)
-│   ├── TESTING.md            # тест-кейсы (гл. 4)
-│   └── OPERATION.md          # инструкция по эксплуатации (установка, бэкап, неисправности)
+│   ├── TZ.md                 
+│   ├── ARCHITECTURE.md      
+│   ├── TESTING.md           
+│   └── OPERATION.md         
 ├── scripts/
-│   ├── check.sh              # тесты-ворота stage1–stage4 (вывод — в приложение к отчёту ПМ.05)
-│   └── provision.sh          # подготовка чистой машины: docker + .env + запуск + healthcheck
-├── server/                   # ПМ.05 — заморожен на неделе 2, логика не менялась
-│   ├── migrations/           # 001 users, 002 rooms, 003 bookings (+ частичный уникальный индекс)
-│   ├── seed/seed.js          # демо-данные: 8 аудиторий, пользователи admin/user
-│   ├── tests/                # stage1–stage4 (helpers.js, тесты этапов)
+│   ├── check.sh              
+│   └── provision.sh         
+├── server/                   
+│   ├── migrations/           
+│   ├── seed/seed.js          
+│   ├── tests/                
 │   └── src/
-│       ├── app.js            # сборка Express, роуты, errorHandler последним
-│       ├── server.js         # точка входа (порт 3000 внутри контейнера)
-│       ├── modules/auth/     # login/register (JWT, bcrypt) — эталон, не трогался
-│       ├── modules/rooms/    # каталог, поиск q/capacity/floor, фото (multer)
-│       ├── modules/bookings/ # ядро: слоты 8–19, create/cancel/list (409/403/400)
-│       └── shared/           # db (pg pool), middleware auth/upload, validate, errors, migrate
-└── client/                   # ПМ.08 — скелет преподавателя (Vite+React+Zustand) + мой дизайн
-    ├── Dockerfile, nginx.conf, vite.config.js   # отдача сборки, прокси /api, порт 3337
-    ├── public/favicon.svg    # собственный фавикон ITBook вместо стокового Vite
+│       ├── app.js           
+│       ├── server.js        
+│       ├── modules/auth/     
+│       ├── modules/rooms/    
+│       ├── modules/bookings/ 
+│       └── shared/           
+└── client/                   
+    ├── Dockerfile, nginx.conf, vite.config.js   
+    ├── public/favicon.svg    
     └── src/
-        ├── index.css         # дизайн-система: 671 строка, адаптив ≤1024/≤740, без инлайн-стилей
-        ├── main.jsx, App.jsx # роуты: /login, /, /rooms/:id, /my-bookings, /admin/*
-        ├── store/auth.js     # Zustand-стор авторизации (логика скелета сохранена)
-        ├── api/              # клиент API и useResource
-        ├── components/       # Layout (сайдбар/шапка), Bookings, RequireAuth, RequireRole
-        └── pages/            # Login, Rooms, RoomSlots, MyBookings, AdminRooms, AdminBookings
+        ├── index.css         
+        ├── main.jsx, App.jsx 
+        ├── store/auth.js     
+        ├── api/              
+        ├── components/       
+        └── pages/            
 ```
 
 ## Что сделано на неделе 1 (ПМ.05, бэкенд)
