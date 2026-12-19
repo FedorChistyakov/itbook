@@ -18,15 +18,15 @@ curl http://localhost:3338/api/health   # {"status":"ok"}
   Снаружи `3000` убран с лица сайта: compose публикует `3337:80` (клиент)
   и `3338:3000` (API), Vite в dev/preview тоже настроен на `3337`.
 
-Без Docker (dev-режим с горячей перезагрузкой):
+Без Docker 
 
 ```bash
 docker compose up -d db server        # только БД и API (API снаружи — 3338)
 cd client && npm ci && npm run dev    # http://localhost:3337, /api проксируется на 3338
 ```
 
-Учётные записи (сид): `admin@ithub.local / admin123`, `user@ithub.local / user123`.
-На экране входа есть кнопки «Пользователь» / «Администратор» — подставляют учётки.
+Учётные записи: `admin@ithub.local / admin123`, `user@ithub.local / user123`.
+На экране входа есть кнопки «Пользователь» / «Администратор»-подставляют учётки.
 
 ## Структура проекта
 
